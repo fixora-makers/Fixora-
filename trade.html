@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fixora</title>
+<script>try{if(!localStorage.getItem('fixora_user')){var p=location.pathname.split('/').pop()||'index.html';location.replace('login.html?next='+encodeURIComponent(p+location.search));}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="logo" id="logo" href="./"><i></i>Fixora<span style="font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0">.com</span></a>
+    <a class="call" id="call" href="./#book">احجز دلوقتي</a>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="الأقسام"></nav>
+
+  <div class="trade-head" id="head"></div>
+  <h2 class="sec-title">الفنيين</h2>
+  <div class="nav" id="areas" style="position:static;border:0;padding-top:0" hidden></div>
+  <div class="pros" id="pros"></div>
+
+  <div class="foot">
+    <span>Fixora · خدمات صيانة وتشطيب · <span class="ltr" dir="ltr">Fixora.com</span></span>
+    <span id="who"></span>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var F = FIXORA, $ = function(id){return document.getElementById(id);};
+  $('logo').href = F.home; $('call').href = F.home + '#book';
+  var id = new URLSearchParams(location.search).get('t');
+  var s = F.S.filter(function(x){return x.id===id;})[0];
+
+  if(!s){
+    $('nav').innerHTML = F.nav('home');
+    $('head').innerHTML = '<div><h1>القسم مش موجود</h1><p><a href="'+F.home+'">ارجع للرئيسية</a></p></div>';
+    return;
+  }
+  $('nav').innerHTML = F.nav(s.id);
+  document.title = s.n + ' - Fixora';
+  $('head').innerHTML = '<span class="ico">'+F.svg(s.i)+'</span><div><h1>'+s.n+'</h1><p>'+s.d+'</p></div>';
+
+  var box = $('pros');
+  if(!s.pros.length){
+    box.innerHTML = '<div class="empty">لسه مفيش فنيين متسجلين في القسم ده. تقدر تبعت طلبك وهنوصلك بأقرب فني متاح.<div class="acts"><a class="btn" href="'+F.home+'?s='+s.id+'#book">احجز دلوقتي</a></div></div>';
+    return;
+  }
+
+  var areaBox = $('areas'), curArea = '';
+  var areas = [];
+  s.pros.forEach(function(p){ if(p.a && areas.indexOf(p.a)<0) areas.push(p.a); });
+
+  function render(){
+    box.innerHTML = '';
+    s.pros.filter(function(p){return !curArea || p.a===curArea;}).forEach(function(p){
+      var d = document.createElement('div');
+      d.className = 'pro big';
+      d.innerHTML =
+        '<span class="ico">'+F.svg(s.i)+'</span>'+
+        '<div class="t"><strong>'+p.n+'</strong><span>'+s.n+(p.a?' · '+p.a:'')+'</span>'+
+        '<span class="num" dir="ltr">'+p.t+'</span>'+
+        '<div class="acts">'+
+          '<a class="btn" href="tel:'+p.t+'">اتصل</a>'+
+          '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/'+F.wa(p.t)+'">واتساب</a>'+
+          '<a class="btn alt" href="'+F.home+'?s='+s.id+'&tech='+encodeURIComponent(p.n)+'#book">احجز</a>'+
+        '</div></div>';
+      box.appendChild(d);
+    });
+  }
+  if(areas.length){
+    areaBox.hidden = false;
+    areaBox.innerHTML = '<a href="#" data-a="">كل المناطق</a>' + areas.map(function(a){return '<a href="#" data-a="'+a+'">'+a+'</a>';}).join('');
+    var mark = function(){
+      Array.prototype.forEach.call(areaBox.children, function(c){
+        if(c.getAttribute('data-a')===curArea) c.setAttribute('aria-current','page'); else c.removeAttribute('aria-current');
+      });
+    };
+    areaBox.addEventListener('click', function(e){
+      var c = e.target.closest('a'); if(!c) return;
+      e.preventDefault(); curArea = c.getAttribute('data-a'); mark(); render();
+    });
+    mark();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

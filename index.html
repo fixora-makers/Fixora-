@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fixora</title>
+<script>try{if(!localStorage.getItem('fixora_user')){var p=location.pathname.split('/').pop()||'index.html';location.replace('login.html?next='+encodeURIComponent(p+location.search));}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="logo" id="logo" href="./"><i></i>Fixora<span style="font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0">.com</span></a>
+    <a class="call" href="#book">احجز دلوقتي</a>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="الأقسام"></nav>
+
+  <section class="hero">
+    <h1>فني <em>شاطر</em> يوصلك لحد البيت</h1>
+    <p>كهربائي، سباك، نقاش، نجار وأكتر. اختار الخدمة، اكتب مشكلتك، وطلبك يوصلنا على واتساب.</p>
+  </section>
+
+  <h2 class="sec-title">اختار الخدمة</h2>
+  <ul class="tiles" id="tiles"></ul>
+
+  <h2 class="sec-title">الفنيين</h2>
+  <div class="pros" id="pros"></div>
+
+  <h2 class="sec-title" id="book">احجز خدمتك</h2>
+  <p class="sec-sub">املا البيانات واضغط الزر. هتتفتح رسالة جاهزة على واتساب وانت بس تضغط إرسال.</p>
+  <form id="f" novalidate>
+    <div class="chosen" id="chosen">اختار الخدمة من فوق</div>
+    <div class="row">
+      <label for="tech">الفني
+        <select id="tech"><option value="">أي فني متاح</option></select>
+      </label>
+      <label for="when">الموعد المناسب
+        <input id="when" type="text" placeholder="مثلا: بكرة الصبح، أو الخميس 5 مساءً">
+      </label>
+    </div>
+    <div class="row">
+      <label for="name">الاسم
+        <input id="name" type="text" autocomplete="name" placeholder="اسمك بالكامل">
+      </label>
+      <label for="phone">رقم الموبايل
+        <input id="phone" class="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      </label>
+    </div>
+    <label for="addr">العنوان
+      <input id="addr" type="text" autocomplete="street-address" placeholder="المحافظة، المنطقة، الشارع، رقم العمارة والدور">
+    </label>
+    <div class="acts" style="margin-top:-6px">
+      <button type="button" class="btn alt" id="loc">📍 حدد موقعي على الخريطة</button>
+      <span id="locst" style="font-size:14px;color:var(--muted);align-self:center"></span>
+    </div>
+    <label for="issue">المشكلة
+      <textarea id="issue" placeholder="اوصف المشكلة بالتفصيل، مثلا: الفيشة بتطلع شرار ومفيش كهربا في الأوضة"></textarea>
+    </label>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <a class="cta" id="send" href="#book" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>
+      ابعت الطلب لـ Fixora على واتساب
+    </a>
+    <a class="cta alt" id="sendTech" href="#book" target="_blank" rel="noopener" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>
+      ابعت نفس الطلب للفني مباشرة
+    </a>
+    <small class="fine" id="techHint">اختار فني من القايمة عشان يظهر زرار الإرسال ليه مباشرة.</small>
+    <div class="preview" id="preview">
+      <b>نص الطلب</b>
+      <pre id="ptext"></pre>
+      <button type="button" class="copy" id="copy">نسخ النص</button>
+      <small style="color:var(--muted)">لو واتساب ما فتحش، انسخ النص وابعته على رقم الحجز <span class="ltr" dir="ltr" style="user-select:all" id="bookNum"></span></small>
+    </div>
+  </form>
+
+  <div class="foot">
+    <span>Fixora · خدمات صيانة وتشطيب · <span class="ltr" dir="ltr">Fixora.com</span></span>
+    <span id="who"></span>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script type="module">
+import { db } from "./firebase.js";
+
+import {
+  addDoc,
+  collection,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+(function(){
+
+  var F = FIXORA, S = F.S, svg = F.svg, WA = F.WA, D = F.D;
+  var cur = null, loc = null;
+  var $ = function(id){return document.getElementById(id);};
+
+  $('nav').innerHTML = F.nav('home');
+  $('logo').href = F.home;
+  $('bookNum').textContent = D.bookingPhone || '';
+
+  var tiles = $('tiles');
+
+  S.forEach(function(s){
+    var li = document.createElement('li');
+
+    li.innerHTML =
+      '<button type="button" class="tile" data-id="'+s.id+'" aria-pressed="false">' +
+      '<span class="ico">'+svg(s.i)+'</span>' +
+      '<b>'+s.n+'</b><small>'+s.d+'</small></button>';
+
+    tiles.appendChild(li);
+  });
+
+  var pros = $('pros');
+
+  S.forEach(function(s){
+    s.pros.forEach(function(p){
+
+      var d = document.createElement('div');
+      d.className = 'pro big';
+
+      d.innerHTML =
+        '<span class="ico">'+svg(s.i)+'</span>'+
+        '<div class="t"><strong>'+p.n+'</strong>'+
+        '<span><a href="trade.html?t='+s.id+'">'+s.n+'</a>'+(p.a?' · '+p.a:'')+'</span>'+
+        '<span class="num" dir="ltr">'+p.t+'</span>'+
+        '<div class="acts">'+
+          '<a class="btn" href="tel:'+p.t+'">اتصل</a>'+
+          '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/'+F.wa(p.t)+'">واتساب</a>'+
+          '<button type="button" data-id="'+s.id+'" data-tech="'+p.n+'">احجز</button>'+
+        '</div></div>';
+
+      pros.appendChild(d);
+    });
+  });
+
+  function pick(id, scroll, techName){
+
+    var found = S.filter(function(s){return s.id===id;})[0];
+    if(!found) return;
+
+    cur = found;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.tile'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-id')===id ? 'true':'false');
+    });
+
+    $('chosen').innerHTML =
+      '<span class="ico">'+svg(cur.i)+'</span><span>'+cur.n+'</span>';
+
+    var t = $('tech');
+    t.innerHTML = '<option value="">أي فني متاح</option>';
+
+    cur.pros.forEach(function(p){
+      var o = document.createElement('option');
+      o.value = p.n;
+      o.textContent = p.n + ' - ' + cur.n;
+      t.appendChild(o);
+    });
+
+    if(techName){
+      t.value = techName;
+    } else if(cur.pros.length === 1){
+      t.value = cur.pros[0].n;
+    }
+
+    build();
+
+    if(scroll){
+      $('book').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-id]');
+
+    if(b){
+      pick(b.getAttribute('data-id'), true, b.getAttribute('data-tech'));
+    }
+  });
+
+  function text(){
+
+    var u = F.user() || {};
+    var L = ['طلب حجز جديد من Fixora',''];
+
+    L.push('الخدمة: ' + (cur ? cur.n : ''));
+    L.push('الفني: ' + ($('tech').value || 'أي فني متاح'));
+    L.push('الاسم: ' + $('name').value.trim());
+    L.push('الموبايل: ' + $('phone').value.trim());
+
+    if(u.email) L.push('الإيميل: ' + u.email);
+
+    L.push('العنوان: ' + $('addr').value.trim());
+
+    if(loc){
+      L.push('الموقع على الخريطة: https://www.google.com/maps?q=' + loc);
+    }
+
+    if($('when').value.trim()){
+      L.push('الموعد: ' + $('when').value.trim());
+    }
+
+    L.push('المشكلة: ' + $('issue').value.trim());
+
+    return L.join('\n');
+  }
+
+  function techPhone(){
+
+    var n = $('tech').value;
+
+    if(!cur || !n) return null;
+
+    var p = cur.pros.filter(function(x){
+      return x.n===n;
+    })[0];
+
+    return p ? p.t : null;
+  }
+
+  function build(){
+
+    var enc = encodeURIComponent(text());
+
+    $('send').setAttribute('href', 'https://wa.me/'+WA+'?text='+enc);
+
+    var tp = techPhone();
+    var st = $('sendTech');
+
+    if(tp){
+      st.hidden = false;
+      st.setAttribute('href', 'https://wa.me/'+F.wa(tp)+'?text='+enc);
+      $('techHint').hidden = true;
+    }else{
+      st.hidden = true;
+      $('techHint').hidden = false;
+    }
+  }
+
+  ['tech','when','name','phone','addr','issue'].forEach(function(id){
+    $(id).addEventListener('input', build);
+    $(id).addEventListener('change', build);
+  });
+
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+  });
+
+  function validate(){
+
+    var m = $('msg');
+    m.className = 'msg';
+
+    var miss = null;
+
+    if(!cur){
+      miss = 'اختار الخدمة المطلوبة الأول.';
+    }
+    else if(!$('name').value.trim()){
+      miss = 'اكتب اسمك.';
+    }
+    else if(F.digits($('phone').value).replace(/\D/g,'').length < 10){
+      miss = 'اكتب رقم موبايل صحيح.';
+    }
+    else if(!$('addr').value.trim()){
+      miss = 'اكتب عنوانك.';
+    }
+    else if(!$('issue').value.trim()){
+      miss = 'اوصف المشكلة.';
+    }
+
+    if(miss){
+      m.className = 'msg err';
+      m.textContent = miss;
+      return false;
+    }
+
+    return true;
+  }
+
+  // حفظ الحجز في Firestore
+  async function saveBooking(){
+
+    var u = F.user() || {};
+
+    var booking = {
+      name: $('name').value.trim(),
+      phone: $('phone').value.trim(),
+      service: cur.n,
+      tech: $('tech').value || 'أي فني متاح',
+      address: $('addr').value.trim(),
+      issue: $('issue').value.trim(),
+      status: 'new',
+      createdAt: serverTimestamp()
+    };
+
+    if(u.email){
+      booking.email = u.email;
+    }
+
+    if(loc){
+      booking.location = loc;
+    }
+
+    if($('when').value.trim()){
+      booking.when = $('when').value.trim();
+    }
+
+    var result = await addDoc(collection(db, 'bookings'), booking);
+
+    return result.id;
+  }
+
+  // إرسال الحجز بعد نجاح الحفظ
+  async function sendBooking(e){
+
+    e.preventDefault();
+
+    if(!validate()) return;
+
+    var button = e.currentTarget;
+    var m = $('msg');
+
+    button.style.pointerEvents = 'none';
+    button.style.opacity = '0.6';
+
+    // فتح نافذة واتساب أثناء ضغطة المستخدم لتجنب حظر النافذة
+    var waWindow = window.open('about:blank', '_blank');
+
+    m.className = 'msg';
+    m.textContent = 'جاري حفظ طلب الحجز...';
+
+    try{
+
+      var bookingId = await saveBooking();
+
+      build();
+
+      $('ptext').textContent = text();
+      $('preview').classList.add('show');
+
+      m.className = 'msg ok';
+      m.textContent = 'تم حفظ طلبك بنجاح! جاري فتح واتساب. رقم الحجز: ' + bookingId;
+
+      var destination = button.id === 'sendTech'
+        ? button.getAttribute('href')
+        : $('send').getAttribute('href');
+
+      if(waWindow){
+        waWindow.location.href = destination;
+      }else{
+        window.location.href = destination;
+      }
+
+    }catch(error){
+
+      console.error('Booking error:', error);
+
+      if(waWindow){
+        waWindow.close();
+      }
+
+      m.className = 'msg err';
+      m.textContent = 'حصلت مشكلة أثناء حفظ الحجز. حاول مرة تانية.';
+
+    }finally{
+
+      button.style.pointerEvents = '';
+      button.style.opacity = '';
+    }
+  }
+
+  $('send').addEventListener('click', sendBooking);
+  $('sendTech').addEventListener('click', sendBooking);
+
+  $('copy').addEventListener('click', function(){
+
+    var b = $('copy');
+
+    function sel(){
+      var r = document.createRange();
+      r.selectNodeContents($('ptext'));
+
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    }
+
+    function done(ok){
+      b.textContent = ok ? 'تم النسخ' : 'حدد النص وانسخه يدويا';
+    }
+
+    try{
+      navigator.clipboard.writeText(text()).then(
+        function(){done(true);},
+        function(){sel(); done(false);}
+      );
+    }catch(err){
+      sel();
+      done(false);
+    }
+  });
+
+  $('loc').addEventListener('click', function(){
+
+    var st = $('locst');
+
+    if(!navigator.geolocation){
+      st.textContent = 'المتصفح ده مابيدعمش تحديد الموقع.';
+      return;
+    }
+
+    st.textContent = 'جاري تحديد موقعك...';
+
+    navigator.geolocation.getCurrentPosition(function(pos){
+
+      loc = pos.coords.latitude.toFixed(6) + ',' +
+            pos.coords.longitude.toFixed(6);
+
+      st.textContent = 'تم تحديد موقعك ✓';
+      build();
+
+    }, function(){
+
+      loc = null;
+      build();
+
+      st.textContent =
+        'ماقدرناش نحدد موقعك. اسمح للمتصفح بالموقع أو اكتب العنوان بس.';
+
+    }, {
+      enableHighAccuracy:true,
+      timeout:15000
+    });
+  });
+
+  // ملء بيانات العميل المسجل تلقائي
+  var u = F.user();
+
+  if(u){
+    $('name').value = u.name || '';
+    $('phone').value = u.phone || '';
+  }
+
+  build();
+
+  // لو جاي من صفحة فني
+  var q = new URLSearchParams(location.search);
+
+  if(q.get('s')){
+    pick(q.get('s'), true, q.get('tech'));
+  }
+
+})();
+</script>
+</body>
+</html>
